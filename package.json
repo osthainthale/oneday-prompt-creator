@@ -1,0 +1,19 @@
+{
+  "name": "oneday-prompt-creator",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "High-performance bilingual AI Prompt Creator for Claude, ChatGPT, Gemini, Cursor IDE, and Google Apps Script.",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "deploy:pages": "npm run build && npx wrangler pages deploy dist --project-name=oneday-prompt-creator"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.1.0",
+    "tailwindcss": "^4.1.0",
+    "typescript": "^5.8.0",
+    "vite": "^6.2.0"
+  }
+}

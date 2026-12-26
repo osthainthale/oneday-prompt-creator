@@ -1,0 +1,732 @@
+<!doctype html>
+<html lang="th" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ONEDAY Prompt Creator — AI-Powered Prompt Generator for Developers</title>
+    <meta
+      name="description"
+      content="Generate high-precision, production-ready developer prompts for Claude, ChatGPT, Gemini, Cursor IDE, and Google Apps Script. Fast, bilingual (TH/EN), and privacy-first."
+    />
+    <link rel="canonical" href="https://oneday-prompt-creator.pages.dev/" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="theme-color" content="#4f46e5" />
+
+    <!-- Open Graph / Social -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://oneday-prompt-creator.pages.dev/" />
+    <meta property="og:title" content="ONEDAY Prompt Creator — AI-Powered Prompt Generator" />
+    <meta
+      property="og:description"
+      content="Build tailored developer prompts for Claude, ChatGPT, Gemini, Cursor IDE (.cursorrules), and Google Apps Script in seconds."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="ONEDAY Prompt Creator — AI-Powered Prompt Generator" />
+    <meta
+      name="twitter:description"
+      content="Build tailored developer prompts for Claude, ChatGPT, Gemini, Cursor IDE, and Google Apps Script."
+    />
+
+    <!-- Non-blocking Google Fonts (Inter + IBM Plex Sans Thai + JetBrains Mono) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="preload"
+      as="style"
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      onload="this.onload=null;this.rel='stylesheet'"
+    />
+    <noscript>
+      <link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      />
+    </noscript>
+
+    <!-- Prevent theme flash before bundle mounts -->
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('oneday_v2_theme');
+          if (t === 'light') document.documentElement.classList.remove('dark');
+          else document.documentElement.classList.add('dark');
+          var l = localStorage.getItem('oneday_v2_lang');
+          if (l === 'en' || l === 'th') document.documentElement.lang = l;
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body class="min-h-screen bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 antialiased selection:bg-indigo-500/20">
+    <a
+      href="#main-content"
+      data-i18n="app.skipToMain"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:rounded-lg focus:bg-indigo-600 focus:text-white focus:shadow-lg"
+    >
+      Skip to main content
+    </a>
+
+    <!-- Sticky Header -->
+    <header class="sticky top-0 z-40 border-b border-slate-200/80 dark:border-slate-800/80 bg-white/90 dark:bg-slate-950/90 backdrop-blur-md">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <div
+            aria-hidden="true"
+            class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 text-white font-extrabold text-sm flex items-center justify-center shadow-sm shrink-0"
+          >
+            OD
+          </div>
+          <div class="min-w-0">
+            <h1 class="text-base sm:text-lg font-bold tracking-tight truncate" data-i18n="app.title">
+              ONEDAY Prompt Creator
+            </h1>
+            <p class="hidden sm:block text-xs text-slate-500 dark:text-slate-400 truncate" data-i18n="app.subtitle">
+              ตัวช่วยสร้าง Prompt ประสิทธิภาพสูงสำหรับนักพัฒนา AI
+            </p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <button
+            id="lang-toggle"
+            type="button"
+            class="px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+            aria-label="Switch language"
+          >
+            EN
+          </button>
+          <button
+            id="theme-toggle"
+            type="button"
+            class="w-9 h-9 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 flex items-center justify-center text-slate-700 dark:text-amber-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+            aria-label="Toggle color theme"
+          >
+            <svg id="theme-icon-sun" class="w-4 h-4 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+            </svg>
+            <svg id="theme-icon-moon" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main-content" class="max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
+      <!-- 1. Universal Multi-Provider AI API Configuration -->
+      <section class="card-section" aria-labelledby="api-heading">
+        <div class="mb-4">
+          <h2 id="api-heading" class="text-base font-bold flex items-center gap-2">
+            <span aria-hidden="true">🔑</span>
+            <span data-i18n="api.title">ตั้งค่า AI API (รองรับทุกค่าย)</span>
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-0.5" data-i18n="api.subtitle">
+            เลือกค่าย AI ที่คุณมีคีย์ — Gemini, OpenAI, Claude, OpenRouter, DeepSeek, Groq, xAI หรือ OpenAI-Compatible (Ollama / Typhoon)
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3">
+          <div>
+            <label for="ai-provider" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5" data-i18n="api.providerLabel">
+              ผู้ให้บริการ AI (Provider)
+            </label>
+            <select id="ai-provider" aria-label="AI Provider" class="form-field text-xs sm:text-sm font-medium"></select>
+          </div>
+          <div>
+            <label for="ai-model" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5" data-i18n="api.modelLabel">
+              รุ่นโมเดล (Model)
+            </label>
+            <select id="ai-model" aria-label="AI Model" class="form-field text-xs sm:text-sm font-medium"></select>
+          </div>
+        </div>
+
+        <div id="ai-custom-fields" class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3 hidden">
+          <div id="ai-base-url-wrap" class="hidden">
+            <label for="ai-base-url" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5" data-i18n="api.baseUrlLabel">
+              Base URL (OpenAI-Compatible Endpoint)
+            </label>
+            <input
+              id="ai-base-url"
+              type="url"
+              aria-label="API Base URL"
+              spellcheck="false"
+              class="form-field font-mono text-xs sm:text-sm"
+              data-i18n-placeholder="api.baseUrlPlaceholder"
+              placeholder="http://localhost:11434/v1"
+            />
+          </div>
+          <div id="ai-custom-model-wrap" class="hidden">
+            <label for="ai-custom-model" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5" data-i18n="api.customModelLabel">
+              ชื่อโมเดลที่ต้องการ (Custom Model ID)
+            </label>
+            <input
+              id="ai-custom-model"
+              type="text"
+              aria-label="Custom Model ID"
+              spellcheck="false"
+              class="form-field font-mono text-xs sm:text-sm"
+              data-i18n-placeholder="api.customModelPlaceholder"
+              placeholder="e.g., gpt-4.1, typhoon-v2.1-12b-instruct"
+            />
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-2.5">
+          <div class="relative flex-1">
+            <label for="api-key-input" class="sr-only" data-i18n="api.keyLabel">API Key</label>
+            <input
+              id="api-key-input"
+              type="password"
+              aria-label="API Key"
+              autocomplete="off"
+              spellcheck="false"
+              class="form-field pr-11 font-mono text-xs sm:text-sm"
+              data-i18n-placeholder="api.placeholder"
+              placeholder="วาง API Key ของค่ายที่เลือก..."
+            />
+            <button
+              id="api-key-toggle"
+              type="button"
+              data-i18n-aria="api.toggleVisibility"
+              aria-label="Toggle API key visibility"
+              aria-pressed="false"
+              class="absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-lg flex items-center justify-center text-slate-500 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+            >
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"></path>
+                <circle cx="12" cy="12" r="3"></circle>
+              </svg>
+            </button>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button
+              id="api-key-save"
+              type="button"
+              class="flex-1 sm:flex-none px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold transition cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-900"
+            >
+              <span data-i18n="api.save">บันทึกตั้งค่า</span>
+            </button>
+            <button
+              id="api-key-validate"
+              type="button"
+              class="flex-1 sm:flex-none px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-sm font-semibold transition cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+            >
+              <span id="api-key-validate-label" data-i18n="api.validate">ทดสอบการเชื่อมต่อ</span>
+            </button>
+            <button
+              id="api-key-clear"
+              type="button"
+              class="px-3 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:text-rose-600 dark:hover:text-rose-400 hover:border-rose-400 text-sm font-medium transition cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-500"
+            >
+              <span data-i18n="api.clear">ลบคีย์</span>
+            </button>
+          </div>
+        </div>
+        <p class="mt-2.5 text-xs text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
+          <span aria-hidden="true">🔒</span>
+          <span data-i18n="api.privacy">API Key แยกเก็บตามแต่ละค่ายในเบราว์เซอร์ของคุณเท่านั้น และส่งตรงไปยัง Endpoint ของค่ายที่เลือกผ่าน Header โดยไม่ผ่านเซิร์ฟเวอร์กลาง</span>
+        </p>
+      </section>
+
+      <!-- 2. Select Mode -->
+      <section class="card-section" aria-labelledby="mode-heading">
+        <div class="mb-4">
+          <h2 id="mode-heading" class="text-base font-bold flex items-center gap-2">
+            <span aria-hidden="true">⚡</span>
+            <span data-i18n="mode.title">เลือกโหมดการทำงาน</span>
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-0.5" data-i18n="mode.subtitle">
+            เลือกวิธีสร้าง Prompt ที่เหมาะกับงานของคุณ
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3" role="group" aria-labelledby="mode-heading">
+          <button type="button" class="mode-card" data-mode="manual" aria-pressed="true">
+            <div class="text-2xl mb-2" aria-hidden="true">🛠️</div>
+            <div class="font-semibold text-sm text-slate-900 dark:text-white" data-i18n="mode.manual.title">โหมดแมนนวล</div>
+            <div class="text-xs text-slate-600 dark:text-slate-400 mt-1 leading-relaxed" data-i18n="mode.manual.desc">
+              เลือก Technology Stack และตั้งค่าโปรเจกต์ด้วยตัวเอง
+            </div>
+          </button>
+          <button type="button" class="mode-card" data-mode="chat" aria-pressed="false">
+            <div class="text-2xl mb-2" aria-hidden="true">💬</div>
+            <div class="font-semibold text-sm text-slate-900 dark:text-white" data-i18n="mode.chat.title">โหมด AI Chat</div>
+            <div class="text-xs text-slate-600 dark:text-slate-400 mt-1 leading-relaxed" data-i18n="mode.chat.desc">
+              แชทกับ AI เพื่อค่อยๆ ปั้น Prompt ให้สมบูรณ์แบบ
+            </div>
+          </button>
+          <button type="button" class="mode-card" data-mode="wizard" aria-pressed="false">
+            <div class="text-2xl mb-2" aria-hidden="true">🧙</div>
+            <div class="font-semibold text-sm text-slate-900 dark:text-white" data-i18n="mode.wizard.title">AI Wizard</div>
+            <div class="text-xs text-slate-600 dark:text-slate-400 mt-1 leading-relaxed" data-i18n="mode.wizard.desc">
+              AI ช่วยถาม-ตอบทีละขั้นตอนเพื่อวิเคราะห์ความต้องการให้ครบถ้วน
+            </div>
+          </button>
+          <button type="button" class="mode-card" data-mode="gas" aria-pressed="false">
+            <div class="text-2xl mb-2" aria-hidden="true">📊</div>
+            <div class="font-semibold text-sm text-slate-900 dark:text-white" data-i18n="mode.gas.title">Google Apps Script</div>
+            <div class="text-xs text-slate-600 dark:text-slate-400 mt-1 leading-relaxed" data-i18n="mode.gas.desc">
+              วิซาร์ดเฉพาะทางสำหรับโปรเจกต์ Google Apps Script
+            </div>
+          </button>
+        </div>
+      </section>
+
+      <!-- 3. Template Library (Manual Mode only) -->
+      <section id="section-templates" class="card-section" aria-labelledby="templates-heading">
+        <div class="mb-4">
+          <h2 id="templates-heading" class="text-base font-bold flex items-center gap-2">
+            <span aria-hidden="true">🧩</span>
+            <span data-i18n="templates.title">คลังเทมเพลตเริ่มต้น</span>
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-0.5" data-i18n="templates.subtitle">
+            เลือกเทมเพลตสำเร็จรูปเพื่อเติมข้อมูลและ Stack แนะนำอัตโนมัติ
+          </p>
+        </div>
+        <div id="template-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+      </section>
+
+      <!-- 4. Google Apps Script Wizard (GAS Mode only) -->
+      <section id="section-gas" class="card-section hidden" aria-labelledby="gas-heading">
+        <div class="mb-4">
+          <h2 id="gas-heading" class="text-base font-bold flex items-center gap-2">
+            <span aria-hidden="true">📊</span>
+            <span data-i18n="gas.title">Google Apps Script Wizard</span>
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-0.5" data-i18n="gas.subtitle">
+            ตั้งค่าบริการของ Google และทริกเกอร์สำหรับสคริปต์อัตโนมัติ
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div>
+            <label for="gas-service" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5" data-i18n="gas.service">
+              บริการ Google หลัก
+            </label>
+            <select id="gas-service" class="form-field"></select>
+          </div>
+          <div>
+            <label for="gas-trigger" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5" data-i18n="gas.trigger">
+              ประเภท Trigger
+            </label>
+            <select id="gas-trigger" class="form-field"></select>
+          </div>
+          <div>
+            <label for="gas-spreadsheet-id" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5" data-i18n="gas.spreadsheetId">
+              Spreadsheet ID (ไม่บังคับ)
+            </label>
+            <input
+              id="gas-spreadsheet-id"
+              type="text"
+              class="form-field font-mono text-xs sm:text-sm"
+              data-i18n-placeholder="gas.spreadsheetPlaceholder"
+              placeholder="1BxiMVs0XRA5nFMdKvBd..."
+            />
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. Project Details (Shared across Manual, Wizard, GAS; hidden in pure Chat? Keep visible in Manual/Wizard/GAS, compact platform selector everywhere) -->
+      <section id="section-project" class="card-section" aria-labelledby="project-heading">
+        <div class="flex items-start justify-between gap-3 mb-4">
+          <div>
+            <h2 id="project-heading" class="text-base font-bold flex items-center gap-2">
+              <span aria-hidden="true">📝</span>
+              <span data-i18n="project.title">รายละเอียดโปรเจกต์</span>
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-0.5" data-i18n="project.subtitle">
+              กำหนดชื่อโปรเจกต์ เป้าหมาย และความต้องการหลัก
+            </p>
+          </div>
+          <button
+            id="reset-form-btn"
+            type="button"
+            class="px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 text-xs font-medium text-slate-600 dark:text-slate-300 hover:text-rose-600 dark:hover:text-rose-400 hover:border-rose-400 transition cursor-pointer shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-500"
+          >
+            <span data-i18n="project.reset">ล้างฟอร์ม</span>
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
+          <div>
+            <label for="ai-platform" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5" data-i18n="project.platformLabel">
+              แพลตฟอร์ม AI เป้าหมาย
+            </label>
+            <select id="ai-platform" class="form-field"></select>
+          </div>
+          <div>
+            <label for="output-lang" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5" data-i18n="project.outputLangLabel">
+              ภาษาของ Prompt ที่สร้าง
+            </label>
+            <select id="output-lang" class="form-field">
+              <option value="auto" data-i18n="project.outputLangAuto">อัตโนมัติ (ตามภาษาหน้าเว็บ)</option>
+              <option value="en" data-i18n="project.outputLangEn">English (แนะนำสำหรับ AI เขียนโค้ด)</option>
+              <option value="th" data-i18n="project.outputLangTh">ภาษาไทย</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="project-fields-wrapper" class="space-y-4">
+          <div>
+            <label for="project-name" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5" data-i18n="project.nameLabel">
+              ชื่อโปรเจกต์
+            </label>
+            <input
+              id="project-name"
+              type="text"
+              class="form-field"
+              data-i18n-placeholder="project.namePlaceholder"
+              placeholder="เช่น ระบบร้านค้าออนไลน์ ONEDAY Shop"
+            />
+          </div>
+          <div>
+            <label for="project-requirements" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5" data-i18n="project.reqLabel">
+              ความต้องการและฟีเจอร์หลัก
+            </label>
+            <textarea
+              id="project-requirements"
+              rows="5"
+              class="form-field leading-relaxed"
+              data-i18n-placeholder="project.reqPlaceholder"
+              placeholder="อธิบายฟีเจอร์ที่ต้องการ..."
+            ></textarea>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. Technology Stack (Manual Mode only) -->
+      <section id="section-stack" class="card-section" aria-labelledby="stack-heading">
+        <div class="mb-4">
+          <h2 id="stack-heading" class="text-base font-bold flex items-center gap-2">
+            <span aria-hidden="true">🧱</span>
+            <span data-i18n="stack.title">Technology Stack</span>
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-0.5" data-i18n="stack.subtitle">
+            เลือกเครื่องมือและสถาปัตยกรรม
+          </p>
+        </div>
+
+        <div
+          id="stack-gas-notice"
+          class="hidden mb-4 px-3.5 py-2.5 rounded-xl bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200 dark:border-indigo-800 text-xs text-indigo-800 dark:text-indigo-200"
+          data-i18n="stack.gasNotice"
+        >
+          เลือก Google Apps Script แล้ว — ระบบปรับตัวเลือก Stack ที่ไม่เกี่ยวข้องออกให้โดยอัตโนมัติ
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div>
+            <label for="tech-platform" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5" data-i18n="stack.platform">
+              แพลตฟอร์ม / เฟรมเวิร์ก
+            </label>
+            <select id="tech-platform" class="form-field"></select>
+          </div>
+          <div>
+            <label for="tech-language" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5" data-i18n="stack.language">
+              ภาษา
+            </label>
+            <select id="tech-language" class="form-field"></select>
+          </div>
+          <div>
+            <label for="tech-database" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5" data-i18n="stack.database">
+              ฐานข้อมูล
+            </label>
+            <select id="tech-database" class="form-field"></select>
+          </div>
+          <div id="stack-css-wrap">
+            <label for="tech-css" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5" data-i18n="stack.css">
+              CSS Framework
+            </label>
+            <select id="tech-css" class="form-field"></select>
+          </div>
+          <div>
+            <label for="tech-auth" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5" data-i18n="stack.auth">
+              การยืนยันตัวตน
+            </label>
+            <select id="tech-auth" class="form-field"></select>
+          </div>
+          <div id="stack-deploy-wrap">
+            <label for="tech-deployment" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5" data-i18n="stack.deployment">
+              การ Deploy
+            </label>
+            <select id="tech-deployment" class="form-field"></select>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. Additional Settings (Manual & GAS Mode; UI Tone hidden in GAS Mode) -->
+      <section id="section-settings" class="card-section" aria-labelledby="settings-heading">
+        <div class="mb-4">
+          <h2 id="settings-heading" class="text-base font-bold flex items-center gap-2">
+            <span aria-hidden="true">🎛️</span>
+            <span data-i18n="settings.title">การตั้งค่าเพิ่มเติม</span>
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-0.5" data-i18n="settings.subtitle">
+            ปรับระดับความละเอียดของคำสั่งและโทนการออกแบบ UI
+          </p>
+        </div>
+
+        <div class="space-y-5">
+          <div>
+            <span id="difficulty-label" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-2" data-i18n="settings.difficulty">
+              ระดับความละเอียดของคำสั่ง
+            </span>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3" role="group" aria-labelledby="difficulty-label">
+              <button type="button" class="difficulty-btn" data-level="beginner" aria-pressed="false">
+                <div class="difficulty-title" data-i18n="difficulty.beginner.title">เริ่มต้น</div>
+                <div class="difficulty-desc" data-i18n="difficulty.beginner.desc">คำแนะนำทีละขั้นตอนอย่างละเอียด</div>
+              </button>
+              <button type="button" class="difficulty-btn" data-level="balanced" aria-pressed="true">
+                <div class="difficulty-title" data-i18n="difficulty.balanced.title">สมดุล</div>
+                <div class="difficulty-desc" data-i18n="difficulty.balanced.desc">คำแนะนำชัดเจนพร้อมรายละเอียดพอเหมาะ</div>
+              </button>
+              <button type="button" class="difficulty-btn" data-level="expert" aria-pressed="false">
+                <div class="difficulty-title" data-i18n="difficulty.expert.title">ผู้เชี่ยวชาญ</div>
+                <div class="difficulty-desc" data-i18n="difficulty.expert.desc">กระชับ ตรงประเด็น เน้นสถาปัตยกรรม</div>
+              </button>
+            </div>
+          </div>
+
+          <div id="ui-tone-group">
+            <span id="tone-label" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-2" data-i18n="settings.uiTone">
+              โทนการออกแบบ UI
+            </span>
+            <div class="flex flex-wrap gap-2" role="group" aria-labelledby="tone-label">
+              <button type="button" class="tone-chip" data-tone="modern" aria-pressed="true" data-i18n="tone.modern">โมเดิร์น &amp; สะอาดตา</button>
+              <button type="button" class="tone-chip" data-tone="playful" aria-pressed="false" data-i18n="tone.playful">สนุกสนาน &amp; สีสัน</button>
+              <button type="button" class="tone-chip" data-tone="corporate" aria-pressed="false" data-i18n="tone.corporate">องค์กร &amp; มืออาชีพ</button>
+              <button type="button" class="tone-chip" data-tone="minimal" aria-pressed="false" data-i18n="tone.minimal">มินิมอล &amp; หรูหรา</button>
+              <button type="button" class="tone-chip" data-tone="bold" aria-pressed="false" data-i18n="tone.bold">โดดเด่น &amp; สร้างสรรค์</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. AI Chat Mode -->
+      <section id="section-chat" class="card-section hidden" aria-labelledby="chat-heading">
+        <div class="flex items-center justify-between gap-2 mb-4">
+          <h2 id="chat-heading" class="text-base font-bold flex items-center gap-2">
+            <span aria-hidden="true">💬</span>
+            <span data-i18n="chat.title">โหมด AI Chat</span>
+          </h2>
+          <button
+            id="chat-clear"
+            type="button"
+            class="px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 text-xs font-medium hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer"
+          >
+            <span data-i18n="chat.clear">เริ่มแชทใหม่</span>
+          </button>
+        </div>
+
+        <div
+          id="chat-messages"
+          aria-live="polite"
+          class="space-y-3 max-h-80 overflow-y-auto p-3.5 rounded-xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800 mb-3"
+        ></div>
+
+        <div class="flex flex-col sm:flex-row gap-2">
+          <label for="chat-input" class="sr-only" data-i18n="chat.placeholder">Describe your project idea</label>
+          <input
+            id="chat-input"
+            type="text"
+            aria-label="Describe your project idea"
+            class="form-field flex-1"
+            data-i18n-placeholder="chat.placeholder"
+            placeholder="อธิบายไอเดียโปรเจกต์ของคุณ..."
+          />
+          <div class="flex gap-2 shrink-0">
+            <button
+              id="chat-send"
+              type="button"
+              class="flex-1 sm:flex-none px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold transition cursor-pointer"
+            >
+              <span data-i18n="chat.send">ส่งข้อความ</span>
+            </button>
+            <button
+              id="chat-extract"
+              type="button"
+              class="flex-1 sm:flex-none px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold transition cursor-pointer"
+            >
+              <span data-i18n="chat.extract">สรุปเป็น Prompt</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 9. AI Wizard Mode -->
+      <section id="section-wizard" class="card-section hidden" aria-labelledby="wizard-heading">
+        <div class="mb-4">
+          <h2 id="wizard-heading" class="text-base font-bold flex items-center gap-2">
+            <span aria-hidden="true">🧙</span>
+            <span data-i18n="wizard.title">AI Wizard วิเคราะห์โปรเจกต์ทีละขั้น</span>
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-0.5" data-i18n="wizard.desc">
+            ระบุชื่อและแนวคิดโปรเจกต์ด้านบน แล้วกดเริ่มเพื่อให้ AI สร้างคำถามเจาะลึกเฉพาะโปรเจกต์ของคุณ
+          </p>
+        </div>
+
+        <div id="wizard-intro" class="flex flex-wrap gap-3">
+          <button
+            id="wizard-start"
+            type="button"
+            class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold transition cursor-pointer shadow-xs"
+          >
+            <span id="wizard-start-label" data-i18n="wizard.start">เริ่ม Wizard</span>
+          </button>
+        </div>
+
+        <div id="wizard-questions" class="hidden space-y-4"></div>
+
+        <div id="wizard-actions" class="hidden mt-5 flex flex-wrap gap-2.5">
+          <button
+            id="wizard-synthesize"
+            type="button"
+            class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold transition cursor-pointer"
+          >
+            <span data-i18n="wizard.generateFromAnswers">สร้าง Prompt จากคำตอบ</span>
+          </button>
+          <button
+            id="wizard-restart"
+            type="button"
+            class="px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer"
+          >
+            <span data-i18n="wizard.restart">เริ่มใหม่</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- 10. Output Card -->
+      <section class="card-section" aria-labelledby="output-heading">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+          <h2 id="output-heading" class="text-base font-bold flex items-center gap-2">
+            <span aria-hidden="true">✨</span>
+            <span data-i18n="output.title">Prompt ที่สร้างขึ้น</span>
+          </h2>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <button
+              id="generate-btn"
+              type="button"
+              class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold transition cursor-pointer shadow-xs flex items-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-900"
+            >
+              <span id="generate-btn-label" data-i18n="output.generate">สร้าง Prompt</span>
+            </button>
+            <button
+              id="enhance-btn"
+              type="button"
+              class="px-4 py-2 rounded-xl border border-violet-500/50 bg-violet-50 dark:bg-violet-950/40 text-violet-700 dark:text-violet-300 hover:bg-violet-100 dark:hover:bg-violet-900/50 text-sm font-semibold transition cursor-pointer flex items-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500"
+            >
+              <span id="enhance-btn-label" data-i18n="output.enhance">✨ ยกระดับด้วย AI</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Output Toolbar -->
+        <div id="output-toolbar" class="hidden flex-wrap items-center justify-between gap-2 mb-3 pb-3 border-b border-slate-200 dark:border-slate-800">
+          <div class="inline-flex rounded-lg border border-slate-200 dark:border-slate-700 p-0.5 bg-slate-100 dark:bg-slate-800/70" role="tablist" aria-label="Output format">
+            <button
+              id="view-raw-btn"
+              type="button"
+              role="tab"
+              aria-selected="true"
+              class="px-3 py-1 rounded-md text-xs font-semibold bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-2xs transition cursor-pointer"
+              data-i18n="output.viewRaw"
+            >
+              Markdown
+            </button>
+            <button
+              id="view-preview-btn"
+              type="button"
+              role="tab"
+              aria-selected="false"
+              class="px-3 py-1 rounded-md text-xs font-semibold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition cursor-pointer"
+              data-i18n="output.viewPreview"
+            >
+              พรีวิว
+            </button>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <div id="output-stats" class="text-xs text-slate-500 dark:text-slate-400 font-mono"></div>
+            <button
+              id="copy-btn"
+              type="button"
+              class="px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 text-xs font-semibold hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer flex items-center gap-1.5"
+            >
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <rect x="9" y="9" width="13" height="13" rx="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+              </svg>
+              <span data-i18n="output.copy">คัดลอก</span>
+            </button>
+            <button
+              id="download-btn"
+              type="button"
+              class="px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 text-xs font-semibold hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer flex items-center gap-1.5"
+            >
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              <span data-i18n="output.download">ดาวน์โหลด</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Output Content -->
+        <div
+          id="output-empty"
+          class="p-8 rounded-xl border border-dashed border-slate-300 dark:border-slate-700 text-center text-sm text-slate-500 dark:text-slate-400"
+          data-i18n="output.empty"
+        >
+          กดปุ่ม "สร้าง Prompt" เพื่อสร้างคำสั่งที่ปรับแต่งให้เหมาะกับ AI เป้าหมายของคุณทันที
+        </div>
+
+        <pre
+          id="output-raw"
+          class="hidden p-4 rounded-xl bg-slate-900 text-slate-100 border border-slate-800 overflow-x-auto text-xs sm:text-sm font-mono leading-relaxed whitespace-pre-wrap break-words max-h-[32rem] overflow-y-auto"
+        ></pre>
+
+        <div
+          id="output-preview"
+          class="hidden p-5 rounded-xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800 max-h-[32rem] overflow-y-auto"
+        ></div>
+      </section>
+
+      <!-- 11. Prompt History -->
+      <section class="card-section" aria-labelledby="history-heading">
+        <div class="flex items-center justify-between gap-2 mb-3">
+          <h2 id="history-heading" class="text-sm font-bold flex items-center gap-2 text-slate-700 dark:text-slate-300">
+            <span aria-hidden="true">🕘</span>
+            <span data-i18n="history.title">ประวัติ Prompt ล่าสุด</span>
+          </h2>
+          <button
+            id="history-clear-btn"
+            type="button"
+            class="hidden px-2.5 py-1 rounded-lg text-xs font-medium text-slate-500 hover:text-rose-600 dark:hover:text-rose-400 transition cursor-pointer"
+          >
+            <span data-i18n="history.clear">ล้างประวัติ</span>
+          </button>
+        </div>
+        <div id="history-list" class="space-y-2"></div>
+      </section>
+    </main>
+
+    <footer class="border-t border-slate-200/80 dark:border-slate-800/80 py-6 mt-10">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 text-center text-xs text-slate-500 dark:text-slate-400" data-i18n="footer.text">
+        ONEDAY Prompt Creator v2 — เร็วขึ้น สะอาดขึ้น และปรับแต่งเพื่อประสิทธิภาพสูงสุด
+      </div>
+    </footer>
+
+    <!-- Non-overlapping, viewport-clamped Toast Region -->
+    <div
+      id="toast-region"
+      aria-live="polite"
+      aria-atomic="true"
+      class="pointer-events-none fixed bottom-4 right-4 z-50 flex flex-col items-end gap-2"
+    ></div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
